@@ -1,0 +1,7 @@
+services:
+  workspace:
+    ports: !override
+      - "127.0.0.1:8031:3010"
+    environment:
+      WORKSPACE_AUTH: accounts
+    extra_hosts: ["host.docker.internal:host-gateway"]

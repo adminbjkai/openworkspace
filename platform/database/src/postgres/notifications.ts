@@ -280,7 +280,7 @@ export function postgresNotifications(database: PostgresDatabase): Notifications
       if (workspace) { values.push(workspace); where.unshift(`workspace_id = $${values.length}`); }
       values.push(limit);
       const rows = (await on.query<{ workspace_id: string; user_id: string }>(
-        `SELECT DISTINCT workspace_id, user_id FROM notifications_attention_items WHERE ${where.join(" AND ")} ORDER BY workspace_id COLLATE "C" ASC, user_id COLLATE "C" ASC LIMIT $${values.length}`,
+        `SELECT workspace_id, user_id FROM notifications_attention_items WHERE ${where.join(" AND ")} GROUP BY workspace_id, user_id ORDER BY workspace_id COLLATE "C" ASC, user_id COLLATE "C" ASC LIMIT $${values.length}`,
         values,
       )).rows;
       return rows.map((row) => ({ workspaceId: row.workspace_id, userId: row.user_id }));
